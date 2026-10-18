@@ -94,7 +94,7 @@ export default function Footer() {
             <Logo inverted />
           </div>
           <p className="max-w-[260px] text-sm leading-relaxed text-default-50 opacity-55">
-            Senior product designer in Berlin. Slow mornings, careful research, no shortcuts either way.
+            Product designer in Berlin. Slow mornings, careful research, no shortcuts either way.
           </p>
         </div>
 
