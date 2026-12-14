@@ -125,6 +125,7 @@ Hooks:
 | Planned date | Post | Format | Video file | Caption status | Next step |
 | --- | --- | --- | --- | --- | --- |
 | 2026-10-10 | Hello, October (autumn latte) | Reel, 5s | `videos/latte-post-v2-5s.mp4` (project `posts/latte-post-v2/`) | Draft v2, both roasters tagged | Approve the caption, then post |
+| TBD | Slow-motion espresso, step by step | Reel, 33s, original sound | `videos/brewing-reel.mp4` (project `posts/brewing-reel/`) | Draft v3, short, coffee only | Approve the caption, then post |
 
 Draft caption for the 2026-10-10 Reel:
 
@@ -145,3 +146,20 @@ Temp: 92°C and 93°C
 ```
 
 Only confirmed details are in the caption (machine, grinder, both roasters, 92°C and 93°C). Dose, time and grind setting were left out because they weren't confirmed for this shot.
+
+Draft caption for the brewing Reel (v3, short, coffee only):
+
+```
+A coffee called honey had a lot to live up to.
+
+Simbi Honey from @19grams.coffee, grown in Huye, Rwanda. Thick, slow, and worth getting up for 🍯
+
+Machine: @lelit_official Lelit Elizabeth PL92T
+Grinder: DF54
+
+What's in your grinder this week? 👇
+
+#espresso #homebaristas #berlincoffee #lelitelizabeth #19gramscoffee
+```
+
+Facts are only what the bag shows (19grams Simbi Honey, Huye, Rwanda) plus the usual gear. Dose, yield, temperature, time and grind setting are unconfirmed and left out.
