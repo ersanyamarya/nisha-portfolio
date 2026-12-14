@@ -16,7 +16,9 @@
     "clean": "gatsby clean",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write \"**/*.{ts,js,json,md,tsx,jsx}\"",
-    "og": "bun scripts/image-gen-tools/generate-images.ts"
+    "og": "bun scripts/image-gen-tools/generate-images.ts",
+    "brand": "node tools/image-gen-tools/brand.ts && bun scripts/image-gen-tools/generate-app-icon.ts",
+    "brand:check": "node tools/image-gen-tools/brand.ts --check"
   },
   "dependencies": {
     "@netlify/functions": "^5.3.0",
@@ -53,6 +55,7 @@
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
     "gatsby-plugin-postcss": "^6.16.0",
+    "opentype.js": "^2.0.1",
     "playwright-core": "^1.63.0",
     "postcss": "^8.5.25",
     "prettier": "^3.9.6",
@@ -60,7 +63,8 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "sharp": "^0.35.4",
     "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
   },
   "overrides": {
     "htmlparser2": "^8.0.0"
