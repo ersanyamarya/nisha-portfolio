@@ -18,3 +18,6 @@ lighthouse-*.md
 # Generated Instagram videos (local only, not committed)
 
 instagram/
+
+# Impeccable design-tool workspace
+.impeccable
