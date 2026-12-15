@@ -37,6 +37,6 @@ Every case study page needs an `export const Head: HeadFC` using the site's `<SE
 ## Verification (don't skip this)
 
 1. `node node_modules/typescript/lib/tsc.js --noEmit` — this project's `bun run typecheck` script fails to execute under Bun's own runtime for tooling reasons documented in `CLAUDE.md`; call `tsc` via `node` directly instead.
-2. `node node_modules/.bin/prettier --write "src/**/*.{ts,tsx}"` — matches the project's formatting.
+2. `node node_modules/.bin/biome check --write <changed files>` — matches the project's formatting (Biome with Ultracite 8).
 3. Start the dev server via `.claude/launch.json`'s `gatsby-dev` config (uses `npx`, sidestepping the Bun/`lmdb` incompatibility also documented in `CLAUDE.md` — don't run `bun run dev` for this).
 4. Navigate to the new page. **Screenshots of this Browser pane are flaky in this environment** (frequently return a blank cream rectangle regardless of actual page content) — don't rely on them alone as your proof of correctness. Prefer `get_page_text` (confirms content rendered) and `javascript_tool` DOM queries (confirms specific structural/style facts — e.g. query `getComputedStyle` on an element to prove a color token resolved to a real color and not a dead Tailwind class). Screenshots are still worth one attempt for your own sanity check, just don't treat a blank one as proof of failure or a rendered one as sufficient proof of success on its own.
