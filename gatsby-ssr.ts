@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 const THEME_SCRIPT = `
 (function () {
@@ -12,11 +12,12 @@ const THEME_SCRIPT = `
 `;
 
 export const onRenderBody = ({ setHtmlAttributes, setPreBodyComponents }) => {
-  setHtmlAttributes({ lang: 'en' });
-  setPreBodyComponents([
-    React.createElement('script', {
-      key: 'theme-init',
-      dangerouslySetInnerHTML: { __html: THEME_SCRIPT },
-    }),
-  ]);
+	setHtmlAttributes({ lang: "en" });
+	setPreBodyComponents([
+		React.createElement("script", {
+			key: "theme-init",
+			// biome-ignore lint/security/noDangerouslySetInnerHtml: a constant inline script that must run before first paint; as a text child React would HTML-escape its quotes.
+			dangerouslySetInnerHTML: { __html: THEME_SCRIPT },
+		}),
+	]);
 };

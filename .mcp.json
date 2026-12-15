@@ -2,16 +2,11 @@
   "mcpServers": {
     "shadcn": {
       "command": "shadcn",
-      "args": [
-        "mcp"
-      ]
+      "args": ["mcp"]
     },
     "netlify": {
       "command": "npx",
-      "args": [
-        "-y",
-        "@netlify/mcp"
-      ]
+      "args": ["-y", "@netlify/mcp"]
     },
     "fallow": {
       "command": "fallow-mcp"
@@ -21,30 +16,15 @@
     },
     "playwright-chrome": {
       "command": "playwright-mcp",
-      "args": [
-        "--browser",
-        "chrome",
-        "--output-dir",
-        ".playwright-mcp"
-      ]
+      "args": ["--browser", "chrome", "--output-dir", ".playwright-mcp"]
     },
     "playwright-firefox": {
       "command": "playwright-mcp",
-      "args": [
-        "--browser",
-        "firefox",
-        "--output-dir",
-        ".playwright-mcp"
-      ]
+      "args": ["--browser", "firefox", "--output-dir", ".playwright-mcp"]
     },
     "playwright-webkit": {
       "command": "playwright-mcp",
-      "args": [
-        "--browser",
-        "webkit",
-        "--output-dir",
-        ".playwright-mcp"
-      ]
+      "args": ["--browser", "webkit", "--output-dir", ".playwright-mcp"]
     }
   }
 }

@@ -1,15 +1,15 @@
-import { graphql, useStaticQuery } from 'gatsby';
-import { IGatsbyImageData } from 'gatsby-plugin-image';
-import { useMemo } from 'react';
+import { graphql, useStaticQuery } from "gatsby";
+import type { IGatsbyImageData } from "gatsby-plugin-image";
+import { useMemo } from "react";
 
-interface CaseStudyImagesQueryResult {
-  allFile: {
-    nodes: {
-      relativePath: string;
-      childImageSharp: { gatsbyImageData: IGatsbyImageData } | null;
-    }[];
-  };
-}
+type CaseStudyImagesQueryResult = {
+	allFile: {
+		nodes: {
+			relativePath: string;
+			childImageSharp: { gatsbyImageData: IGatsbyImageData } | null;
+		}[];
+	};
+};
 
 /**
  * Optimized (lazy-loaded, blurred-placeholder) versions of every screenshot under
@@ -18,7 +18,7 @@ interface CaseStudyImagesQueryResult {
  * of one per image — call it once and reuse the returned lookup function.
  */
 export function useCaseStudyImages(): (relativePath: string) => IGatsbyImageData | undefined {
-  const data = useStaticQuery<CaseStudyImagesQueryResult>(graphql`
+	const data = useStaticQuery<CaseStudyImagesQueryResult>(graphql`
     query CaseStudyImages {
       allFile(filter: { relativeDirectory: { regex: "/^case-studies/" } }) {
         nodes {
@@ -31,8 +31,8 @@ export function useCaseStudyImages(): (relativePath: string) => IGatsbyImageData
     }
   `);
 
-  return useMemo(() => {
-    const map = new Map(data.allFile.nodes.map(node => [node.relativePath, node.childImageSharp?.gatsbyImageData]));
-    return (relativePath: string) => map.get(relativePath);
-  }, [data]);
+	return useMemo(() => {
+		const map = new Map(data.allFile.nodes.map((node) => [node.relativePath, node.childImageSharp?.gatsbyImageData]));
+		return (relativePath: string) => map.get(relativePath);
+	}, [data]);
 }

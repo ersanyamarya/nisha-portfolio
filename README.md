@@ -43,9 +43,10 @@ npm run serve
 | `npm run serve`     | Serve the production build                |
 | `npm run clean`     | Clear `.cache/` and `public/`             |
 | `npm run typecheck` | `tsc --noEmit`                            |
-| `npm run format`    | Prettier over all `ts/js/json/md/tsx/jsx` |
+| `npm run check`     | Biome lint and format check (Ultracite)   |
+| `npm run fix`       | Apply Biome's safe fixes and formatting   |
 
-There is no test suite or lint script — `typecheck` and `format` are the only static checks.
+There is no test suite; `typecheck` and `check` are the static checks.
 
 ## Environment variables
 
@@ -70,11 +71,10 @@ src/
     details/<project>/   # Screenshots → project detail galleries
     projects/<project>/  # Hero / marketing images
   hooks/          # useForm, useScrollPosition
-  utils/          # env helper, Contentful base data (parked)
 netlify/functions/contact-form/  # Contact form handler + Notion writer
 gatsby-config.ts  # Site metadata, plugins
 gatsby-node.ts    # Programmatic page creation for project detail pages
-scripts/          # arrange-detail-files.js — utility to organise detail images
+scripts/          # image-gen-tools: OG images and the app icon
 ```
 
 ## Adding a project

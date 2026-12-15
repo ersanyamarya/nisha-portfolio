@@ -26,10 +26,11 @@ bun run build          # gatsby clean && gatsby build
 bun run serve          # serve the production build (run build first)
 bun run clean          # gatsby clean (clears .cache/ and public/)
 bun run typecheck        # tsc --noEmit
-bun run format          # prettier --write over ts/js/json/md/tsx/jsx
+bun run check           # ultracite check: Biome lint and format check (code and JSON; Markdown, YAML and SVG are not formatted)
+bun run fix             # ultracite fix: apply Biome's safe fixes and formatting
 ```
 
-There is no test suite or lint script in this repo — `typecheck` and `format` are the only static checks.
+There is no test suite in this repo; `typecheck` and `check` are the static checks. Biome reads `biome.jsonc` (the Ultracite presets, then `biome.shared.jsonc`, which is synced from gentlemans-stack and must not be edited here). Fix the code rather than turning a rule off; where Biome is wrong, use a one-line `biome-ignore` with the reason.
 
 `.nvmrc` pins Node v18.12.0; there's no evidence the app requires that specific version over Bun, but it's there if a Node runtime is needed for tooling that doesn't work under Bun.
 
@@ -55,18 +56,17 @@ Gatsby 5 (SSG) site with TypeScript, Emotion (`@emotion/styled`), and Tailwind (
 - **Markdown blog posts** live in `src/content/<post-slug>/index.md` (with co-located images), sourced via `gatsby-source-filesystem` (`content`) and parsed by `gatsby-transformer-remark`.
 - **Case study pages** are hand-written, one-off files under `src/pages/case-studies/*.tsx` (e.g. `flexera.tsx`, `spektrum.tsx`, `visionarai.tsx`) — there is no generated-page system for these (an earlier `gatsby-node.ts`/`details.tsx`/`ProjectsLookup` setup existed at one point but no longer does; `gatsby-node.ts` today only sets a webpack `@` alias). They share a component kit at `src/components/caseStudy/` (`CaseStudyShell`, `Eyebrow`, `MicroLabel`, `SectionHeading`, `ImageFrame`, `ZoomableImage`, `StatChip`, `PillTag`, etc., re-exported through its own barrel) plus a `diagrams/` subfolder for bespoke SVG diagrams. Screenshots live under `src/images/case-studies/<project>/`, imported directly (for full-quality zoom) and looked up a second time via the `useCaseStudyImages` hook (for an optimized, lazy-loaded inline version); pass both into `ImageFrame`. Per-project "skills applied" tags are shared between a case study's hero and its homepage card via `src/data/caseStudySkills.ts`.
 - Homepage case-study cards are generated from a hardcoded `caseStudies` array in `src/sections/projects/index.tsx` (name, description, tags, stat, tone per project) — this is a separate source of truth from each case study page's own hero copy (only the tags are shared between the two; title/description/stat wording is written twice, once per context).
-- `src/utils/contentfulBaseData.tsx` and the GraphQL types reference a Contentful source (`allContentfulSocialLinks`, commented-out `allContentfulProject`), but no `gatsby-source-contentful` plugin is registered in `gatsby-config.ts` — this looks like a partially-removed/parked integration; the `graphqlTypegen` types may still reference it.
 
 ### Component layout
 
 - `src/layouts/mainLayout/` wraps every page (`NavBar` + content + `Footer`); page components import it directly — there's no `wrapPageElement` in `gatsby-ssr.ts` (which only sets the `lang` HTML attribute), so every page must remember to wrap itself in `Layout`.
 - `src/sections/*` are the large, page-specific composed blocks used on the homepage (`companies`, `contact`, `projects`, `testimonial`) — each project card under `src/sections/projects/*.tsx` is its own file.
 - `src/components/` holds small, reusable, cross-page pieces and is re-exported through a single barrel (`src/components/index.tsx`); import from `../components`, not the individual file, to match existing conventions.
-- `src/hooks/` has standalone hooks: `useForm` (a small reducer-based form/validation helper used by the contact form), `useScrollPosition` (drives `navBar.tsx`'s scroll-based styling), `useTheme` (light/dark theme state), and `useCaseStudyImages` (looks up optimized `gatsby-plugin-image` data for case-study screenshots by path, for use with `ImageFrame`).
+- `src/hooks/` has standalone hooks: `useForm` (a small reducer-based form/validation helper used by the contact form), `useScrollPosition` (drives `nav-bar.tsx`'s scroll-based styling), `useTheme` (light/dark theme state), and `useCaseStudyImages` (looks up optimized `gatsby-plugin-image` data for case-study screenshots by path, for use with `ImageFrame`).
 
 ### Contact form
 
-The homepage contact modal posts to a Netlify Function rather than a Gatsby API route: `netlify/functions/contact-form/contact-form.ts` handles the POST (with a naive in-memory per-host rate limit), and `netlify/functions/contact-form/notion.ts` writes the submission into a Notion database via `@notionhq/client`. Requires `NOTION_API_KEY` and `NOTION_DATABASE_ID` env vars (read directly via `process.env`, not through `src/utils/env.ts`). `src/utils/env.ts` is a small helper (`env(name)`) that exits the process if a required env var is missing — used for other env-gated config, if added.
+The homepage contact modal posts to a Netlify Function rather than a Gatsby API route: `netlify/functions/contact-form/contact-form.ts` handles the POST (with a naive in-memory per-host rate limit), and `netlify/functions/contact-form/notion.ts` writes the submission into a Notion database via `@notionhq/client`. Requires `NOTION_API_KEY` and `NOTION_DATABASE_ID` env vars (read directly via `process.env`).
 
 ### SEO / metadata
 

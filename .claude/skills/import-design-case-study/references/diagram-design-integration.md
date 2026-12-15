@@ -28,7 +28,7 @@ Read the matching `references/type-*.md` file inside the diagram-design skill in
 diagram-design's default output is a self-contained `.html` file. For this site, the diagram needs to live inline in the page as JSX so it inherits the page's actual DOM (no iframe, scales with the responsive layout, no extra asset to host). Build each diagram as a small component under `src/components/caseStudy/diagrams/`:
 
 - `tokens.ts` — hex values pulled from the saved profile (`DIAGRAM.paper`, `.ink`, `.accent`, etc.) plus the Geist/Geist Mono font stack. Diagrams use raw hex here, not Tailwind classes, because inline SVG presentation attributes/styles sit outside Tailwind's class pipeline.
-- `diagramShell.tsx` — shared `<Diagram>` wrapper (viewBox, `<title>`/`<desc>` for the accessible-SVG contract, background rect), `<DiagramDefs>` (arrow markers), `<LegendItem>`/`<LegendStrip>`.
+- `diagram-shell.tsx` — shared `<Diagram>` wrapper (viewBox, `<title>`/`<desc>` for the accessible-SVG contract, background rect), `<DiagramDefs>` (arrow markers), `<LegendItem>`/`<LegendStrip>`.
 - One file per diagram *type* (not per diagram instance) when the same shape repeats with different content — e.g. three "job trace" flowcharts in one case study should be one `JobTraceFlow` component parameterized by a `steps` array, not three copies of near-identical JSX. Reused three times across the jobs-to-be-done section is exactly the "second real use" signal from `case-study-conventions.md` that justifies the abstraction.
 
 ### A real bug to watch for: the site's own CSS fights your font choice

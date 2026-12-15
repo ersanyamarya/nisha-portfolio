@@ -1,23 +1,23 @@
-import React from 'react';
+import type React from "react";
 
-function SocialIcon({ title, className = '', ...props }: React.ComponentPropsWithoutRef<'a'>) {
-  return (
-    <a
-      title={title}
-      className={`social-icon relative size-10 transition-[var(--transition-ease)] hover:scale-[1.3] ${className}`}
-      {...props}
-    />
-  );
+function SocialIcon({ title, className = "", ...props }: React.ComponentPropsWithoutRef<"a">) {
+	return (
+		<a
+			className={`social-icon relative size-10 transition-[var(--transition-ease)] hover:scale-[1.3] ${className}`}
+			title={title}
+			{...props}
+		/>
+	);
 }
 
 interface SocialIconsProps extends React.HTMLAttributes<HTMLDivElement> {
-  showEmail?: boolean;
+	showEmail?: boolean;
 }
 
 export function SocialIcons({ showEmail = true, ...props }: SocialIconsProps) {
-  return (
-    <div {...props}>
-      {/* <SocialIcon
+	return (
+		<div {...props}>
+			{/* <SocialIcon
         title="Behance"
         href="https://www.behance.net/nisha-kumari-de"
         target="_blank">
@@ -33,56 +33,32 @@ export function SocialIcons({ showEmail = true, ...props }: SocialIconsProps) {
           />
         </svg>
       </SocialIcon> */}
-      <SocialIcon
-        title="Resume"
-        href="/Nisha_Kumari_Berlin_Resume.pdf"
-        target="_blank">
-        <svg
-          width="100%"
-          height="100%"
-          viewBox="0 0 19 22"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M10.4 7.7H16.45L10.4 1.65V7.7ZM2.7 0H11.5L18.1 6.6V19.8C18.1 20.3835 17.8682 20.9431 17.4556 21.3556C17.0431 21.7682 16.4835 22 15.9 22H2.7C2.11652 22 1.55695 21.7682 1.14436 21.3556C0.731785 20.9431 0.5 20.3835 0.5 19.8V2.2C0.5 0.979 1.479 0 2.7 0ZM11.5 19.8V18.7C11.5 17.237 8.563 16.5 7.1 16.5C5.637 16.5 2.7 17.237 2.7 18.7V19.8H11.5ZM7.1 11C6.51652 11 5.95695 11.2318 5.54437 11.6444C5.13179 12.0569 4.9 12.6165 4.9 13.2C4.9 13.7835 5.13179 14.3431 5.54437 14.7556C5.95695 15.1682 6.51652 15.4 7.1 15.4C7.68348 15.4 8.24305 15.1682 8.65563 14.7556C9.06821 14.3431 9.3 13.7835 9.3 13.2C9.3 12.6165 9.06821 12.0569 8.65563 11.6444C8.24305 11.2318 7.68348 11 7.1 11Z"
-            fill="var(--color-primary-700)"
-          />
-        </svg>
-      </SocialIcon>
-      <SocialIcon
-        title="LinkedIn"
-        href="https://www.linkedin.com/in/nisha-kumari-de/"
-        target="_blank">
-        <svg
-          width="100%"
-          height="100%"
-          viewBox="0 0 25 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M0.0996094 1.719C0.0996094 0.7695 0.888609 0 1.86211 0H22.3371C23.3106 0 24.0996 0.7695 24.0996 1.719V22.281C24.0996 23.2305 23.3106 24 22.3371 24H1.86211C0.888609 24 0.0996094 23.2305 0.0996094 22.281V1.719ZM7.51411 20.091V9.2535H3.91261V20.091H7.51411ZM5.71411 7.773C6.96961 7.773 7.75111 6.942 7.75111 5.901C7.72861 4.8375 6.97111 4.029 5.73811 4.029C4.50511 4.029 3.69961 4.839 3.69961 5.901C3.69961 6.942 4.48111 7.773 5.69011 7.773H5.71411V7.773ZM13.0761 20.091V14.0385C13.0761 13.7145 13.1001 13.3905 13.1961 13.1595C13.4556 12.513 14.0481 11.8425 15.0441 11.8425C16.3476 11.8425 16.8681 12.8355 16.8681 14.2935V20.091H20.4696V13.875C20.4696 10.545 18.6936 8.997 16.3236 8.997C14.4126 8.997 13.5561 10.047 13.0761 10.7865V10.824H13.0521C13.0601 10.8115 13.0681 10.799 13.0761 10.7865V9.2535H9.47611C9.52111 10.2705 9.47611 20.091 9.47611 20.091H13.0761Z"
-            fill="var(--color-primary-700)"
-          />
-        </svg>
-      </SocialIcon>
-      {showEmail && (
-        <SocialIcon
-          title="Email"
-          href="mailto:kumari.nisha.de@gmail.com"
-          target="_blank">
-          <svg
-            width="100%"
-            height="100%"
-            viewBox="0 0 28 22"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg">
-            <path
-              d="M24.75 0H2.75C1.2375 0 0.01375 1.2375 0.01375 2.75L0 19.25C0 20.7625 1.2375 22 2.75 22H24.75C26.2625 22 27.5 20.7625 27.5 19.25V2.75C27.5 1.2375 26.2625 0 24.75 0ZM24.75 5.5L13.75 12.375L2.75 5.5V2.75L13.75 9.625L24.75 2.75V5.5Z"
-              fill="var(--color-primary-700)"
-            />
-          </svg>
-        </SocialIcon>
-      )}
-    </div>
-  );
+			<SocialIcon href="/Nisha_Kumari_Berlin_Resume.pdf" target="_blank" title="Resume">
+				<svg aria-hidden="true" fill="none" height="100%" viewBox="0 0 19 22" width="100%" xmlns="http://www.w3.org/2000/svg">
+					<path
+						d="M10.4 7.7H16.45L10.4 1.65V7.7ZM2.7 0H11.5L18.1 6.6V19.8C18.1 20.3835 17.8682 20.9431 17.4556 21.3556C17.0431 21.7682 16.4835 22 15.9 22H2.7C2.11652 22 1.55695 21.7682 1.14436 21.3556C0.731785 20.9431 0.5 20.3835 0.5 19.8V2.2C0.5 0.979 1.479 0 2.7 0ZM11.5 19.8V18.7C11.5 17.237 8.563 16.5 7.1 16.5C5.637 16.5 2.7 17.237 2.7 18.7V19.8H11.5ZM7.1 11C6.51652 11 5.95695 11.2318 5.54437 11.6444C5.13179 12.0569 4.9 12.6165 4.9 13.2C4.9 13.7835 5.13179 14.3431 5.54437 14.7556C5.95695 15.1682 6.51652 15.4 7.1 15.4C7.68348 15.4 8.24305 15.1682 8.65563 14.7556C9.06821 14.3431 9.3 13.7835 9.3 13.2C9.3 12.6165 9.06821 12.0569 8.65563 11.6444C8.24305 11.2318 7.68348 11 7.1 11Z"
+						fill="var(--color-primary-700)"
+					/>
+				</svg>
+			</SocialIcon>
+			<SocialIcon href="https://www.linkedin.com/in/nisha-kumari-de/" target="_blank" title="LinkedIn">
+				<svg aria-hidden="true" fill="none" height="100%" viewBox="0 0 25 24" width="100%" xmlns="http://www.w3.org/2000/svg">
+					<path
+						d="M0.0996094 1.719C0.0996094 0.7695 0.888609 0 1.86211 0H22.3371C23.3106 0 24.0996 0.7695 24.0996 1.719V22.281C24.0996 23.2305 23.3106 24 22.3371 24H1.86211C0.888609 24 0.0996094 23.2305 0.0996094 22.281V1.719ZM7.51411 20.091V9.2535H3.91261V20.091H7.51411ZM5.71411 7.773C6.96961 7.773 7.75111 6.942 7.75111 5.901C7.72861 4.8375 6.97111 4.029 5.73811 4.029C4.50511 4.029 3.69961 4.839 3.69961 5.901C3.69961 6.942 4.48111 7.773 5.69011 7.773H5.71411V7.773ZM13.0761 20.091V14.0385C13.0761 13.7145 13.1001 13.3905 13.1961 13.1595C13.4556 12.513 14.0481 11.8425 15.0441 11.8425C16.3476 11.8425 16.8681 12.8355 16.8681 14.2935V20.091H20.4696V13.875C20.4696 10.545 18.6936 8.997 16.3236 8.997C14.4126 8.997 13.5561 10.047 13.0761 10.7865V10.824H13.0521C13.0601 10.8115 13.0681 10.799 13.0761 10.7865V9.2535H9.47611C9.52111 10.2705 9.47611 20.091 9.47611 20.091H13.0761Z"
+						fill="var(--color-primary-700)"
+					/>
+				</svg>
+			</SocialIcon>
+			{showEmail ? (
+				<SocialIcon href="mailto:kumari.nisha.de@gmail.com" target="_blank" title="Email">
+					<svg aria-hidden="true" fill="none" height="100%" viewBox="0 0 28 22" width="100%" xmlns="http://www.w3.org/2000/svg">
+						<path
+							d="M24.75 0H2.75C1.2375 0 0.01375 1.2375 0.01375 2.75L0 19.25C0 20.7625 1.2375 22 2.75 22H24.75C26.2625 22 27.5 20.7625 27.5 19.25V2.75C27.5 1.2375 26.2625 0 24.75 0ZM24.75 5.5L13.75 12.375L2.75 5.5V2.75L13.75 9.625L24.75 2.75V5.5Z"
+							fill="var(--color-primary-700)"
+						/>
+					</svg>
+				</SocialIcon>
+			) : null}
+		</div>
+	);
 }

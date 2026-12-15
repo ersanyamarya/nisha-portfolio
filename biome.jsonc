@@ -1,0 +1,24 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": [
+    "ultracite/biome/core",
+    "ultracite/biome/react",
+    "./biome.shared.jsonc"
+  ],
+  "files": {
+    "includes": [
+      // Agent configuration and skills copied from a personal shelf; their style is not this repo's.
+      "!.claude",
+      // gentlemans-stack kit files, synced as is: a reformat shows up as a hand edit in `node scripts/sync-from-stack.mjs --check`.
+      "!biome.shared.jsonc",
+      "!scripts/lib",
+      "!scripts/sync-from-stack.mjs",
+      "!stack-sync.lock.json",
+      "!tools/image-gen-tools",
+      // Generated outputs. Never reformat them: `bun run brand:check` compares their exact text.
+      "!docs/brand/lockup.svg",
+      "!docs/brand/logo.svg",
+      "!docs/brand/wordmark.svg"
+    ]
+  }
+}

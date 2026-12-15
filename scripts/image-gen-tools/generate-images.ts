@@ -26,66 +26,76 @@
  *
  * Run: bun run og
  */
-import * as path from 'node:path';
-import config from '../../gatsby-config';
-import { caseStudies, type CaseStudyMeta } from '../../src/data/caseStudies';
-import { escapeHtml, imageDataUri, renderCards } from './lib/render';
+import * as path from "node:path";
+import config from "../../gatsby-config";
+import type { CaseStudyMeta } from "../../src/data/case-studies";
+import { caseStudies } from "../../src/data/case-studies";
+import { escapeHtml, imageDataUri, renderCards } from "./lib/render";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
-const HERO_IMAGE = path.join(__dirname, '../../src/images/hero-img.png');
+const HERO_IMAGE = path.join(import.meta.dirname, "../../src/images/hero-img.png");
 
 const ICON_SIZE = 1024;
-const ICON_OUT_FILE = path.join(__dirname, '../../src/images/icon.png');
+const ICON_OUT_FILE = path.join(import.meta.dirname, "../../src/images/icon.png");
 
 // Brand tokens copied from src/layouts/layout.css — light theme, since social
 // clients render these cards without the site's dark-mode toggle.
 const THEME = {
-  background: '#fdfbf7', // --color-default-50
-  foreground: '#292524', // --color-default-900
-  muted: '#3d3834', // --color-default-700
-  primary: '#c2785b', // --color-primary-600 ("Terracotta / Warm Roast")
-  primaryAccent: '#8f4e39', // --color-primary-700, the italic-word colour
-  primaryGlow: '#e9c4ab', // --color-primary-200, the hero's radial wash
-  badgeBg: '#fbf1ec', // --color-primary-50
-  badgeText: '#6e3b2b', // --color-primary-800
-  border: '#ebe5df', // --color-default-200
-  fontSerif: "'Playfair Display', 'Iowan Old Style', Georgia, serif",
-  fontSans: "'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif",
-  fontsHref: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,400&display=swap',
+	background: "#fdfbf7", // --color-default-50
+	foreground: "#292524", // --color-default-900
+	muted: "#3d3834", // --color-default-700
+	primary: "#c2785b", // --color-primary-600 ("Terracotta / Warm Roast")
+	primaryAccent: "#8f4e39", // --color-primary-700, the italic-word colour
+	primaryGlow: "#e9c4ab", // --color-primary-200, the hero's radial wash
+	badgeBg: "#fbf1ec", // --color-primary-50
+	badgeText: "#6e3b2b", // --color-primary-800
+	border: "#ebe5df", // --color-default-200
+	fontSerif: "'Playfair Display', 'Iowan Old Style', Georgia, serif",
+	fontSans: "'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif",
+	fontsHref:
+		"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,400&display=swap",
 };
 
 // Case-study cards recolor their badge/glow/stat by the project's own `tone`
 // (src/components/caseStudy/tone.ts), exactly like the homepage project card
 // and the case study's own page do — light-mode hex pulled from the same file.
-const TONE_COLORS: Record<CaseStudyMeta['tone'], { badgeBg: string; badgeText: string; stat: string; glow: string }> = {
-  primary: { badgeBg: '#f5e1d5', badgeText: '#6e3b2b', stat: '#8f4e39', glow: '#e9c4ab' },
-  secondary: { badgeBg: '#fbd9d9', badgeText: '#7a1212', stat: '#9c1717', glow: '#f5b5b5' },
-  success: { badgeBg: '#d9ebe0', badgeText: '#2e4b37', stat: '#2e4b37', glow: '#b3d7c0' },
-  default: { badgeBg: '#f5efe6', badgeText: '#3d3834', stat: '#3d3834', glow: '#ebe5df' },
+const TONE_COLORS: Record<CaseStudyMeta["tone"], { badgeBg: string; badgeText: string; stat: string; glow: string }> = {
+	primary: { badgeBg: "#f5e1d5", badgeText: "#6e3b2b", stat: "#8f4e39", glow: "#e9c4ab" },
+	secondary: { badgeBg: "#fbd9d9", badgeText: "#7a1212", stat: "#9c1717", glow: "#f5b5b5" },
+	success: { badgeBg: "#d9ebe0", badgeText: "#2e4b37", stat: "#2e4b37", glow: "#b3d7c0" },
+	default: { badgeBg: "#f5efe6", badgeText: "#3d3834", stat: "#3d3834", glow: "#ebe5df" },
 };
 
 // Card screenshot per case study — the same file each project's homepage card
 // uses (src/sections/projects/index.tsx's CaseStudyImage switch). StaticImage
 // needs a literal path there too, so this mapping unavoidably repeats it.
 const CARD_IMAGES: Record<keyof typeof caseStudies, string> = {
-  flexera: path.join(__dirname, '../../src/images/case-studies/flexera/flexera_overview.png'),
-  spektrum: path.join(__dirname, '../../src/images/case-studies/spektrum/spektrum_card.jpg'),
-  visionarai: path.join(__dirname, '../../src/images/case-studies/visionarai/overview.png'),
+	flexera: path.join(import.meta.dirname, "../../src/images/case-studies/flexera/flexera_overview.png"),
+	spektrum: path.join(import.meta.dirname, "../../src/images/case-studies/spektrum/spektrum_card.jpg"),
+	visionarai: path.join(import.meta.dirname, "../../src/images/case-studies/visionarai/overview.png"),
 };
 
 /** Steps the headline size down for the longer, sentence-length case-study titles. */
-const titleSize = (title: string): string => (title.length <= 40 ? '52px' : title.length <= 70 ? '42px' : '34px');
+const titleSize = (title: string): string => {
+	if (title.length <= 40) {
+		return "52px";
+	}
+	return title.length <= 70 ? "42px" : "34px";
+};
+
+const URL_SCHEME = /^https?:\/\//u;
+const TRAILING_SLASH = /\/$/u;
 
 async function generateHomepageOg() {
-  const { title, siteUrl } = config.siteMetadata as { title: string; siteUrl: string };
-  const displayName = title.split('|')[0].trim(); // "Nisha Kumari | Senior Product Designer" -> "Nisha Kumari"
-  const role = title.split('|')[1]?.trim() ?? 'Senior Product Designer';
-  const url = siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+	const { title, siteUrl } = config.siteMetadata as { title: string; siteUrl: string };
+	const displayName = title.split("|")[0].trim(); // "Nisha Kumari | Senior Product Designer" -> "Nisha Kumari"
+	const role = title.split("|")[1]?.trim() ?? "Senior Product Designer";
+	const url = siteUrl.replace(URL_SCHEME, "").replace(TRAILING_SLASH, "");
 
-  const heroImage = await imageDataUri(HERO_IMAGE);
+	const heroImage = await imageDataUri(HERO_IMAGE);
 
-  const html = `<!doctype html><html><head><meta charset="utf-8">
+	const html = `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="${THEME.fontsHref}">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
@@ -126,16 +136,16 @@ async function generateHomepageOg() {
 <div class="rule"></div>
 </body></html>`;
 
-  await renderCards([{ slug: 'seoThumbnail', html }], [path.join(__dirname, '../../static/seoThumbnail.png')], {
-    width: WIDTH,
-    height: HEIGHT,
-    scale: 1,
-    optimize: true,
-  });
+	await renderCards([{ slug: "seoThumbnail", html }], [path.join(import.meta.dirname, "../../static/seoThumbnail.png")], {
+		width: WIDTH,
+		height: HEIGHT,
+		scale: 1,
+		optimize: true,
+	});
 }
 
 async function generateIcon() {
-  const html = `<!doctype html><html><head><meta charset="utf-8">
+	const html = `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="${THEME.fontsHref}">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
@@ -148,20 +158,20 @@ async function generateIcon() {
 <div class="mark"><span>NK</span></div>
 </body></html>`;
 
-  await renderCards([{ slug: 'icon', html }], [ICON_OUT_FILE], { width: ICON_SIZE, height: ICON_SIZE, scale: 1, optimize: true });
+	await renderCards([{ slug: "icon", html }], [ICON_OUT_FILE], { width: ICON_SIZE, height: ICON_SIZE, scale: 1, optimize: true });
 }
 
 async function generateCaseStudyOgCards() {
-  const heroAvatar = await imageDataUri(HERO_IMAGE);
-  const slugs = Object.keys(caseStudies) as (keyof typeof caseStudies)[];
+	const heroAvatar = await imageDataUri(HERO_IMAGE);
+	const slugs = Object.keys(caseStudies) as (keyof typeof caseStudies)[];
 
-  const jobs = await Promise.all(
-    slugs.map(async slug => {
-      const project = caseStudies[slug];
-      const tone = TONE_COLORS[project.tone];
-      const cardImage = await imageDataUri(CARD_IMAGES[slug]);
+	const jobs = await Promise.all(
+		slugs.map(async (slug) => {
+			const project = caseStudies[slug];
+			const tone = TONE_COLORS[project.tone];
+			const cardImage = await imageDataUri(CARD_IMAGES[slug]);
 
-      const html = `<!doctype html><html><head><meta charset="utf-8">
+			const html = `<!doctype html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="${THEME.fontsHref}">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
@@ -204,9 +214,9 @@ async function generateCaseStudyOgCards() {
     <div class="meta">${escapeHtml(project.domain)} &middot; ${escapeHtml(project.platformType)} &middot; ${escapeHtml(project.caseStudyType)}</div>
     <h1>${escapeHtml(project.title)}</h1>
     <div class="tags">${project.tags
-      .slice(0, 3)
-      .map(tag => `<span class="tag">${escapeHtml(tag)}</span>`)
-      .join('')}</div>
+			.slice(0, 3)
+			.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
+			.join("")}</div>
     <div class="stat"><span class="value">${escapeHtml(project.statValue)}</span><span class="label">${escapeHtml(project.statLabel)}</span></div>
   </div>
   <div class="art"><div class="shot"><img src="${cardImage}" alt=""></div></div>
@@ -216,21 +226,21 @@ async function generateCaseStudyOgCards() {
 <div class="rule"></div>
 </body></html>`;
 
-      return { slug: `og-${slug}`, html, outFile: path.join(__dirname, `../../static/og/${slug}.png`) };
-    })
-  );
+			return { slug: `og-${slug}`, html, outFile: path.join(import.meta.dirname, `../../static/og/${slug}.png`) };
+		})
+	);
 
-  await renderCards(
-    jobs.map(({ slug, html }) => ({ slug, html })),
-    jobs.map(j => j.outFile),
-    { width: WIDTH, height: HEIGHT, scale: 1, optimize: true }
-  );
+	await renderCards(
+		jobs.map(({ slug, html }) => ({ slug, html })),
+		jobs.map((j) => j.outFile),
+		{ width: WIDTH, height: HEIGHT, scale: 1, optimize: true }
+	);
 }
 
 async function main() {
-  await generateHomepageOg();
-  await generateIcon();
-  await generateCaseStudyOgCards();
+	await generateHomepageOg();
+	await generateIcon();
+	await generateCaseStudyOgCards();
 }
 
 main();

@@ -1,17 +1,17 @@
-import { graphql, useStaticQuery } from 'gatsby';
-import React from 'react';
+import { graphql, useStaticQuery } from "gatsby";
+import type React from "react";
 
-interface SEOProps {
-  title?: string;
-  description?: string;
-  pathname?: string;
-  keyWords?: string[];
-  image?: string;
-  children?: React.ReactNode;
-}
+type SEOProps = {
+	children?: React.ReactNode;
+	description?: string;
+	image?: string;
+	keyWords?: string[];
+	pathname?: string;
+	title?: string;
+};
 
 export function SEO({ title, description, pathname, image, keyWords, children }: SEOProps) {
-  const data = useStaticQuery(graphql`
+	const data = useStaticQuery(graphql`
     query {
       site {
         siteMetadata {
@@ -27,103 +27,52 @@ export function SEO({ title, description, pathname, image, keyWords, children }:
     }
   `);
 
-  const {
-    title: defaultTitle,
-    description: defaultDescription,
-    image: defaultImage,
-    siteUrl,
-    twitterUsername,
-    keyWords: defaultKeyWords,
-  } = data.site.siteMetadata;
+	const {
+		title: defaultTitle,
+		description: defaultDescription,
+		image: defaultImage,
+		siteUrl,
+		twitterUsername,
+		keyWords: defaultKeyWords,
+	} = data.site.siteMetadata;
 
-  const seo = {
-    title: title ? `${defaultTitle} | ${title}` : defaultTitle,
-    description: description || defaultDescription,
-    image: `${siteUrl}${image || defaultImage}`,
-    url: `${siteUrl}${pathname || '/'}`,
-    twitterUsername,
-    keyWords: [...new Set<string>([...defaultKeyWords, ...(keyWords || [])])].join(', '),
-  };
+	const seo = {
+		title: title ? `${defaultTitle} | ${title}` : defaultTitle,
+		description: description || defaultDescription,
+		image: `${siteUrl}${image || defaultImage}`,
+		url: `${siteUrl}${pathname || "/"}`,
+		twitterUsername,
+		keyWords: [...new Set<string>([...defaultKeyWords, ...(keyWords || [])])].join(", "),
+	};
 
-  return (
-    <>
-      <title>{seo.title}</title>
-      <meta
-        name="description"
-        content={seo.description}
-      />
-      <meta
-        name="image"
-        content={seo.image}
-      />
-      <meta
-        name="keywords"
-        content={seo.keyWords}
-      />
+	return (
+		<>
+			<title>{seo.title}</title>
+			<meta content={seo.description} name="description" />
+			<meta content={seo.image} name="image" />
+			<meta content={seo.keyWords} name="keywords" />
 
-      {/* Canonical */}
-      <link
-        rel="canonical"
-        href={seo.url}
-      />
+			{/* Canonical */}
+			<link href={seo.url} rel="canonical" />
 
-      {/* Twitter   */}
-      <meta
-        name="twitter:card"
-        content="summary_large_image"
-      />
-      <meta
-        name="twitter:title"
-        content={seo.title}
-      />
-      <meta
-        name="twitter:url"
-        content={seo.url}
-      />
-      <meta
-        name="twitter:description"
-        content={seo.description}
-      />
-      <meta
-        name="twitter:image"
-        content={seo.image}
-      />
-      <meta
-        name="twitter:creator"
-        content={seo.twitterUsername}
-      />
+			{/* Twitter   */}
+			<meta content="summary_large_image" name="twitter:card" />
+			<meta content={seo.title} name="twitter:title" />
+			<meta content={seo.url} name="twitter:url" />
+			<meta content={seo.description} name="twitter:description" />
+			<meta content={seo.image} name="twitter:image" />
+			<meta content={seo.twitterUsername} name="twitter:creator" />
 
-      {/* Open Graph */}
-      <meta
-        property="og:url"
-        content={seo.url}
-      />
-      <meta
-        property="og:title"
-        content={seo.title}
-      />
-      <meta
-        property="og:description"
-        content={seo.description}
-      />
-      <meta
-        property="og:image"
-        content={seo.image}
-      />
-      <meta
-        property="og:type"
-        content="website"
-      />
-      <meta
-        property="og:site_name"
-        content={seo.title}
-      />
-      <meta
-        property="og:locale"
-        content="en_US"
-      />
+			{/* Open Graph */}
+			<meta content={seo.url} property="og:url" />
+			<meta content={seo.title} property="og:title" />
+			<meta content={seo.description} property="og:description" />
+			<meta content={seo.image} property="og:image" />
+			<meta content="website" property="og:type" />
+			<meta content={seo.title} property="og:site_name" />
+			<meta content="en_US" property="og:locale" />
 
-      {children}
-    </>
-  );
+			{children}
+		</>
+	);
 }
